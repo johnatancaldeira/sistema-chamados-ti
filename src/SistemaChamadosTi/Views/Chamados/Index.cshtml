@@ -1,0 +1,53 @@
+@model IEnumerable<Chamado>
+@{
+    ViewData["Title"] = "Chamados";
+}
+<h1>Chamados</h1>
+<p><a class="btn btn-primary" asp-action="Create">Abrir chamado</a></p>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-4">
+        <input type="text" name="busca" value="@ViewBag.Busca" class="form-control" placeholder="Buscar por título, descrição ou solicitante..." />
+    </div>
+    <div class="col-md-2">
+        <select name="status" class="form-select" asp-items="Html.GetEnumSelectList<StatusChamado>()">
+            <option value="">Todos os status</option>
+        </select>
+    </div>
+    <div class="col-md-2">
+        <select name="prioridade" class="form-select" asp-items="Html.GetEnumSelectList<PrioridadeChamado>()">
+            <option value="">Todas as prioridades</option>
+        </select>
+    </div>
+    <div class="col-md-2">
+        <select name="categoria" class="form-select" asp-items="Html.GetEnumSelectList<CategoriaChamado>()">
+            <option value="">Todas as categorias</option>
+        </select>
+    </div>
+    <div class="col-md-2"><button type="submit" class="btn btn-outline-primary w-100">Filtrar</button></div>
+</form>
+
+<table class="table table-striped">
+    <thead>
+        <tr><th>Título</th><th>Categoria</th><th>Prioridade</th><th>Status</th><th>Solicitante</th><th>Técnico</th><th>Abertura</th><th></th></tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Titulo</td>
+            <td>@item.Categoria</td>
+            <td>@item.Prioridade</td>
+            <td>@item.Status</td>
+            <td>@item.Solicitante?.Nome</td>
+            <td>@item.Tecnico?.Nome</td>
+            <td>@item.DataAbertura.ToString("dd/MM/yyyy")</td>
+            <td>
+                <a asp-action="Details" asp-route-id="@item.Id">Detalhes</a> |
+                <a asp-action="Edit" asp-route-id="@item.Id">Editar</a> |
+                <a asp-action="Delete" asp-route-id="@item.Id">Excluir</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

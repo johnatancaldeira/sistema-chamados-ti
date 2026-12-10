@@ -1,0 +1,47 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h1 class="display-6 mb-3">Dashboard dos chamados</h1>
+<p class="text-muted">Visão geral dos chamados de suporte de TI.</p>
+
+<div class="row mb-4">
+    <div class="col-md-3 mb-2"><div class="card text-bg-primary"><div class="card-body"><h5 class="card-title">Total</h5><p class="card-text display-6">@Model.Total</p></div></div></div>
+    <div class="col-md-3 mb-2"><div class="card text-bg-danger"><div class="card-body"><h5 class="card-title">Abertos</h5><p class="card-text display-6">@Model.Abertos</p></div></div></div>
+    <div class="col-md-3 mb-2"><div class="card text-bg-warning"><div class="card-body"><h5 class="card-title">Em atendimento</h5><p class="card-text display-6">@Model.EmAtendimento</p></div></div></div>
+    <div class="col-md-3 mb-2"><div class="card text-bg-info"><div class="card-body"><h5 class="card-title">Aguardando usuário</h5><p class="card-text display-6">@Model.AguardandoUsuario</p></div></div></div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-3 mb-2"><div class="card text-bg-success"><div class="card-body"><h5 class="card-title">Resolvidos</h5><p class="card-text display-6">@Model.Resolvidos</p></div></div></div>
+    <div class="col-md-3 mb-2"><div class="card text-bg-secondary"><div class="card-body"><h5 class="card-title">Fechados</h5><p class="card-text display-6">@Model.Fechados</p></div></div></div>
+    <div class="col-md-3 mb-2"><div class="card text-bg-dark"><div class="card-body"><h5 class="card-title">Críticos abertos</h5><p class="card-text display-6">@Model.Criticos</p></div></div></div>
+</div>
+
+<p>
+    <strong>Solicitantes:</strong> @Model.TotalSolicitantes &nbsp;|&nbsp;
+    <strong>Técnicos:</strong> @Model.TotalTecnicos
+</p>
+
+<h2 class="h5">Últimos chamados</h2>
+<table class="table table-striped">
+    <thead><tr><th>Título</th><th>Status</th><th>Prioridade</th><th>Solicitante</th><th>Abertura</th></tr></thead>
+    <tbody>
+    @foreach (var c in Model.UltimosChamados)
+    {
+        <tr>
+            <td><a asp-controller="Chamados" asp-action="Details" asp-route-id="@c.Id">@c.Titulo</a></td>
+            <td>@c.Status</td>
+            <td>@c.Prioridade</td>
+            <td>@c.Solicitante?.Nome</td>
+            <td>@c.DataAbertura.ToString("dd/MM/yyyy HH:mm")</td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+<p>
+    <a class="btn btn-primary" asp-controller="Chamados" asp-action="Create">Abrir chamado</a>
+    <a class="btn btn-outline-secondary" asp-controller="Chamados" asp-action="Index">Ver todos os chamados</a>
+</p>

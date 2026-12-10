@@ -1,0 +1,51 @@
+@model Chamado
+@{
+    ViewData["Title"] = "Detalhes do chamado";
+}
+<h1>@Model.Titulo</h1>
+<dl class="row">
+    <dt class="col-sm-3">Categoria</dt><dd class="col-sm-9">@Model.Categoria</dd>
+    <dt class="col-sm-3">Prioridade</dt><dd class="col-sm-9">@Model.Prioridade</dd>
+    <dt class="col-sm-3">Status</dt><dd class="col-sm-9">@Model.Status</dd>
+    <dt class="col-sm-3">Solicitante</dt><dd class="col-sm-9">@Model.Solicitante?.Nome</dd>
+    <dt class="col-sm-3">Técnico responsável</dt><dd class="col-sm-9">@Model.Tecnico?.Nome</dd>
+    <dt class="col-sm-3">Setor</dt><dd class="col-sm-9">@Model.Setor?.Nome</dd>
+    <dt class="col-sm-3">Data de abertura</dt><dd class="col-sm-9">@Model.DataAbertura.ToString("dd/MM/yyyy HH:mm")</dd>
+    <dt class="col-sm-3">Última atualização</dt><dd class="col-sm-9">@Model.DataAtualizacao.ToString("dd/MM/yyyy HH:mm")</dd>
+    <dt class="col-sm-3">Descrição</dt><dd class="col-sm-9">@Model.Descricao</dd>
+</dl>
+<p>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Editar</a>
+    <a asp-action="Index" class="btn btn-outline-secondary">Voltar</a>
+</p>
+
+<h2 class="h5 mt-4">Histórico e comentários</h2>
+@if (!Model.Comentarios.Any())
+{
+    <p class="text-muted">Nenhum comentário registrado para este chamado.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead><tr><th>Data</th><th>Autor</th><th>Mensagem</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var c in Model.Comentarios.OrderByDescending(c => c.Data))
+        {
+            <tr>
+                <td>@c.Data.ToString("dd/MM/yyyy HH:mm")</td>
+                <td>@c.Autor</td>
+                <td>@c.Mensagem</td>
+                <td><a asp-controller="Comentarios" asp-action="Delete" asp-route-id="@c.Id">Excluir</a></td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+
+<h3 class="h6 mt-4">Adicionar comentário</h3>
+<form asp-controller="Comentarios" asp-action="Create" method="post">
+    <input type="hidden" name="ChamadoId" value="@Model.Id" />
+    <div class="mb-3"><label for="Autor" class="form-label">Autor</label><input type="text" name="Autor" id="Autor" class="form-control" required maxlength="120" /></div>
+    <div class="mb-3"><label for="Mensagem" class="form-label">Mensagem</label><textarea name="Mensagem" id="Mensagem" class="form-control" rows="3" required maxlength="1000"></textarea></div>
+    <div class="mb-3"><input type="submit" value="Adicionar comentário" class="btn btn-primary" /></div>
+</form>

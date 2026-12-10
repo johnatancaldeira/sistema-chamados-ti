@@ -1,0 +1,11 @@
+@model Chamado
+@{
+    ViewData["Title"] = "Excluir chamado";
+}
+<h1>Excluir chamado?</h1>
+<p class="text-danger">Tem certeza de que deseja excluir <strong>@Model.Titulo</strong>? Os comentários dele também serão excluídos.</p>
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Id" />
+    <input type="submit" value="Excluir" class="btn btn-danger" />
+    <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+</form>
