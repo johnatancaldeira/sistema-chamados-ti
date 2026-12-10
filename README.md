@@ -1,5 +1,7 @@
 # Sistema de Chamados de TI
 
+[![.NET](https://github.com/johnatancaldeira/sistema-chamados-ti/actions/workflows/dotnet.yml/badge.svg)](https://github.com/johnatancaldeira/sistema-chamados-ti/actions/workflows/dotnet.yml)
+
 Aplicação web em **ASP.NET Core MVC (.NET 8)** para gerenciar chamados de
 suporte de TI de uma instituição: abertura, acompanhamento, comentários e
 resolução de problemas de hardware, software, rede e impressoras, com
