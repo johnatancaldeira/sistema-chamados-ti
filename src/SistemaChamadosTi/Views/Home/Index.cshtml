@@ -32,8 +32,8 @@
     {
         <tr>
             <td><a asp-controller="Chamados" asp-action="Details" asp-route-id="@c.Id">@c.Titulo</a></td>
-            <td>@c.Status</td>
-            <td>@c.Prioridade</td>
+            <td>@c.Status.NomeAmigavel()</td>
+            <td>@c.Prioridade.NomeAmigavel()</td>
             <td>@c.Solicitante?.Nome</td>
             <td>@c.DataAbertura.ToString("dd/MM/yyyy HH:mm")</td>
         </tr>

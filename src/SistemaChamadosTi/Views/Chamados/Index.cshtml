@@ -36,9 +36,9 @@
     {
         <tr>
             <td>@item.Titulo</td>
-            <td>@item.Categoria</td>
-            <td>@item.Prioridade</td>
-            <td>@item.Status</td>
+            <td>@item.Categoria.NomeAmigavel()</td>
+            <td>@item.Prioridade.NomeAmigavel()</td>
+            <td>@item.Status.NomeAmigavel()</td>
             <td>@item.Solicitante?.Nome</td>
             <td>@item.Tecnico?.Nome</td>
             <td>@item.DataAbertura.ToString("dd/MM/yyyy")</td>
