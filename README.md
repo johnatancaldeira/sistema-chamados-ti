@@ -17,6 +17,12 @@ Desenvolvimento de Sistemas (Estácio).
 > Eles servem apenas para demonstrar o sistema. Apague-os ou troque pelos
 > dados reais antes de usar em produção.
 
+## Prints do sistema
+
+![Dashboard dos chamados](docs/dashboard.png)
+
+![Lista de chamados](docs/chamados.png)
+
 ## O que o projeto faz
 
 - **Dashboard** (`/`) com contagens: total, abertos, em atendimento,
