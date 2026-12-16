@@ -7,15 +7,31 @@ suporte de TI de uma instituição: abertura, acompanhamento, comentários e
 resolução de problemas de hardware, software, rede e impressoras, com
 solicitantes, técnicos responsáveis e setores.
 
-Projeto de portfólio de **Johnatan Souza** — estagiário de TI na Secretaria
-Municipal de Educação de Nova Iguaçu (SEMED), estudante de Análise e
-Desenvolvimento de Sistemas (Estácio).
+Projeto de portfólio de **Johnatan Souza**, estudante de ADS na Estácio e
+estagiário de TI na Prefeitura de Nova Iguaçu, com atuação na Secretaria
+Municipal de Educação (SEMED). Não é um sistema oficial da Prefeitura.
 
 > ⚠️ **Dados de exemplo:** ao rodar pela primeira vez, o banco é populado com
 > dados **fictícios** (setores, solicitantes, técnicos e chamados de exemplo,
 > marcados como “(exemplo)” no código em `src/SistemaChamadosTi/Data/DbInitializer.cs`).
 > Eles servem apenas para demonstrar o sistema. Apague-os ou troque pelos
 > dados reais antes de usar em produção.
+
+## Do chamado aberto à resolução
+
+Exemplo com dados fictícios: uma impressora deixa de funcionar e um setor
+não consegue emitir documentos.
+
+1. **Abrir:** em **Chamados**, crie o registro com o problema, a categoria
+   **Impressora** e o status **Aberto**. Associe o setor e o solicitante.
+2. **Priorizar:** marque a prioridade como **Alta** se o setor não consegue
+   trabalhar. Ao iniciar o atendimento, atribua um técnico e altere o
+   status para **Em atendimento**.
+3. **Registrar o diagnóstico:** em **Detalhes**, adicione um comentário com
+   o que foi verificado. O histórico guarda autor, mensagem e data.
+4. **Resolver:** registre a solução em um comentário e, em **Editar**,
+   selecione **Resolvido**. O painel reflete o novo status. Depois da
+   confirmação do solicitante, o chamado pode ser marcado como **Fechado**.
 
 ## Prints do sistema
 
@@ -67,7 +83,7 @@ Desenvolvimento de Sistemas (Estácio).
 - ASP.NET Core MVC — .NET 8
 - C# 12, Razor, Bootstrap 5
 - Entity Framework Core 8 + **SQLite** (banco local, sem servidor)
-- xUnit (testes unitários)
+- xUnit (testes do painel e do fluxo de chamados com SQLite em memória)
 
 ## Como rodar
 
@@ -123,7 +139,8 @@ sistema-chamados-ti/
 │       └── Views/                     # Razor: Home, Chamados, Comentarios, Solicitantes, Tecnicos, Setores
 └── tests/
     └── SistemaChamadosTi.Tests/
-        └── DashboardServiceTests.cs   # Testes das contagens do dashboard
+        ├── DashboardServiceTests.cs   # Testes das contagens do dashboard
+        └── ChamadosControllerTests.cs # Resolução e histórico no SQLite
 ```
 
 ## Como o banco funciona
